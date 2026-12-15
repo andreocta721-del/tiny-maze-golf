@@ -1,7 +1,8 @@
 from glob import*
-a=open(f:=glob('/input/*')[0]);b=open(f.replace('in','out'),'w')
-for _ in[0]*int(next(a)):
- r,w=map(int,next(a).split());w+=1;g=a.read(r*w)+'#'*w;V=F={g.index('S')};e=g.index('E');d=0
- while F and e not in F:
-  F={x+q for x in F for q in(1,-1,w,-w)if g[x+q]>'#'}-V;V|=F;d+=1
- b.write(f'{d*(e in F)or-1}\n')
+a, = glob('/input/*')
+n=open(a)
+s=open(a.replace('in','out'),'w')
+for of in range(int(next(n))):
+  b,i=map(int, next(n).split());i+=1;e=n.read(b*i)+i*'#';y=e.find('E');g=f={e.find('S')};x=0
+  while y not in f and f:f={d+of for d in f for of in(1,-1,-i,i)if e[d+of]>'#'}-g;x+=1;g|=f
+  print(x if f else-1,file=s)
