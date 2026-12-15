@@ -1,8 +1,9 @@
-from glob import*
-a, = glob('/input/*')
-n=open(a)
-s=open(a.replace('in','out'),'w')
-for of in range(int(next(n))):
-  b,i=map(int, next(n).split());i+=1;e=n.read(b*i)+i*'#';y=e.find('E');g=f={e.find('S')};x=0
-  while y not in f and f:f={d+of for d in f for of in(1,-1,-i,i)if e[d+of]>'#'}-g;x+=1;g|=f
-  print(x if f else-1,file=s)
+import re,glob
+f,=glob.glob('/input/*')
+w=open(f'/output/{f[7:-2]}out','w').write
+for g in re.split('.* .*',open(f).read()+'\n')[1:]:
+ h=g.find;c=h('\n',1);g+='#'*c;d={h('S'):0};q=[*d]
+ for p in q:
+  for x in 1,-1,c,-c:
+   if g[n:=p+x]>'#'and n not in d:d[n]=d[p]+1;q+=n,
+ w(f'{d.get(h("E"),-1)}\n')
